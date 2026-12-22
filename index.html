@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Selena Al Akzam Salameh</title>
+<meta name="claude:search" content="Personal portfolio website of a bioengineering student, in black, white and purple with large elegant serif type. Interactive animations: a DNA helix you can spin, a concept smartwatch, a six-wheeled rover driving over rocks, a virus capsid with antibodies, and moving waves. Also covers research charts, certificates, education and contact.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--black:#0b0a0f;--white:#fff;--pur:#502fa3;--lil:#beacef;--soft:#5c5868;--line:#dcd8e6;--acc:var(--pur);--serif:"Bodoni Moda",Didot,"Bodoni MT",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+.nb{white-space:nowrap}h1,h2,h3,strong,.big,#watch text{font-variation-settings:"opsz" 22}
+html{scroll-behavior:smooth;scroll-padding-top:60px;background:var(--black)}
+body{margin:0;background:var(--white);color:var(--black);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;text-wrap:balance}
+h1{font-size:clamp(54px,8.6vw,124px);line-height:.96;letter-spacing:-.02em}
+h2{font-size:clamp(38px,5.4vw,72px);line-height:1.04;letter-spacing:-.015em}
+h3{font-size:27px;line-height:1.2}
+p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+img{display:block;width:100%;height:auto}canvas{display:block;width:100%;touch-action:pan-y}
+.in{max-width:1240px;margin-inline:auto;padding-inline:clamp(18px,4vw,48px)}
+.band{padding-block:clamp(64px,9vw,128px)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,88px);align-items:center}
+.col{display:grid;gap:22px;align-content:start}.gap{margin-top:clamp(56px,8vw,112px)}
+.night{background:var(--black);color:var(--white);--soft:#b7b2c6;--line:#34303f;--acc:var(--lil)}
+.violet{background:var(--pur);color:var(--white);--soft:#e1d9f6;--line:#8166c4;--acc:#fff}
+.soft{color:var(--soft)}.lead{font-size:clamp(19px,1.8vw,23px);line-height:1.5}
+.note{font-size:15px;color:var(--soft)}
+button,.btn{font:600 16px/1.2 Figtree,system-ui,sans-serif;color:inherit;background:none;border:1.5px solid currentColor;border-radius:99px;min-height:46px;padding:11px 20px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;transition:background .2s,color .2s}
+button[aria-pressed=true],.btn.fill,button:hover,.btn:hover{background:var(--black);color:var(--white);border-color:var(--black)}
+.night button[aria-pressed=true],.night button:hover,.night .btn:hover,.violet button[aria-pressed=true],.violet .btn.fill,.violet button:hover,.violet .btn:hover{background:#fff;color:var(--black);border-color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.list{margin:0;padding:0;list-style:none}.list li{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding-block:14px}
+.list li span:last-child{color:var(--soft);text-align:right}
+.top{background:var(--pur);color:#fff;font-size:15px;padding-block:8px;text-align:center}.top p{max-width:none}
+/* navigation */
+nav{position:sticky;top:0;z-index:5;background:var(--black);color:#fff;border-bottom:1px solid #26232f}
+nav .in{display:flex;align-items:center;gap:4px 24px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;font-weight:500;font-size:16px;padding-block:13px}nav a:hover{color:var(--lil)}
+nav button{flex:none;margin-left:auto;min-height:44px;border:0;font-size:15px;padding:8px 0}nav button:hover{background:none!important;color:var(--lil)!important}
+nav :focus-visible{outline-offset:-3px}
+/* hero */
+.hero{position:relative;overflow:hidden}
+.hero canvas{position:absolute;inset:0;height:100%;cursor:grab}.hero canvas:active{cursor:grabbing}
+.hero .in{position:relative;pointer-events:none;min-height:min(800px,calc(100vh - 90px));display:flex;flex-direction:column;justify-content:center;padding-block:clamp(40px,6vw,84px)}
+.hero .in>*{pointer-events:auto}.hero .words{display:grid;gap:26px;max-width:600px;pointer-events:none}
+/* watch */
+.watchbox{display:grid;justify-items:center;gap:22px;perspective:900px}
+#watch{width:min(100%,360px);height:auto;cursor:pointer;transition:transform .25s ease-out;touch-action:manipulation}
+/* rover */
+.rover{margin-top:clamp(32px,5vw,60px)}#rover{width:100vw;margin-inline:calc(50% - 50vw);height:clamp(300px,38vw,470px);cursor:pointer}
+.controls{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:18px}
+label{display:grid;gap:2px;font-weight:600;font-size:16px}input[type=range]{width:220px;max-width:100%;height:44px;margin:0;accent-color:var(--acc)}
+.photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,28px)}figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
+.about{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}.about img{max-width:480px}
+/* research */
+#capsid{aspect-ratio:1;cursor:grab}
+.grids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,5vw,72px);margin-top:36px;align-items:end}
+.grids strong,.cols strong{font:500 clamp(34px,5vw,68px)/1 var(--serif);display:block}
+.dots{display:grid;grid-template-columns:repeat(20,1fr);gap:clamp(3px,.7vw,9px);margin-top:16px}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--line);transition:background .35s,transform .35s}.dots i.on{background:var(--c);transform:scale(1.06)}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.4vw,18px);align-items:end}
+.cols button{display:grid;border:0;border-radius:0;padding:0;text-align:left;font-weight:500;font-size:15px;line-height:1.35;align-content:end;background:none!important;color:inherit!important}
+.cols strong{font-size:clamp(22px,2.7vw,38px);margin-bottom:8px}.cols i{display:block;background:#4a406a;transition:background .25s}
+.cols button:hover i,.cols button[aria-pressed=true] i{background:var(--lil)}.cols span{border-top:1px solid #fff;padding-top:9px;min-height:6em}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.5vw,48px)}.three>div{border-top:1px solid var(--soft);padding-top:20px;display:grid;gap:10px;align-content:start}
+#waves{height:clamp(260px,32vw,400px);cursor:ew-resize}
+.big{font:500 clamp(28px,4.2vw,56px)/1.15 var(--serif);overflow-wrap:anywhere}
+@media(max-width:800px){.two,.about,.three{grid-template-columns:minmax(0,1fr)}.hero .in{padding-top:min(108vw,440px)}.hero .in{min-height:0}.dots{grid-template-columns:repeat(10,1fr)}}
+@media(max-width:480px){.list li{flex-direction:column;gap:0}.list li span:last-child{text-align:left}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head><body>
+<nav aria-label="Sections"><div class="in"><a href="#research">Research</a><a href="#bionova">BioNova</a><a href="#video">Video</a><a href="#rover-section">Rover</a><a href="#background">Background</a><a href="#contact">Contact</a><button id="motion" type="button">Pause motion</button></div></nav>
+
+<header class="hero night"><canvas id="helix" role="img" aria-label="A slowly turning DNA double helix in white and purple"></canvas>
+<div class="in"><div class="words"><h1>Selena<br>Al Akzam<br>Salameh</h1>
+<p class="lead">Bioengineering sophomore at the University of Washington and founder of BioNova. I study immunity to gene therapy, animate math and physics, and lead the hardware side of a student-built rover.</p></div>
+</div></header>
+
+<main>
+<section class="night band" style="border-top:1px solid #34303f" id="research"><div class="in">
+<div class="two"><div class="col"><h2>Who is already immune to gene therapy?</h2>
+<p class="lead">AAV is the main virus used to deliver gene therapies. Many people already carry antibodies that neutralize it, and they are routinely excluded from trials.</p>
+<p>I asked whether published group data on age, sex and region could estimate who carries those antibodies, using a statistical model in Python.</p>
+<div class="row"><button type="button" id="addab">Add an antibody</button><button type="button" id="clearab">Clear them</button></div>
+<p class="soft" id="abnote" aria-live="polite"></p></div>
+<canvas id="capsid" role="img" aria-label="A turning AAV virus shell with Y-shaped antibodies attached"></canvas></div>
+
+<div class="gap"><div class="two" style="align-items:end"><h2>My model failed on a study it had never seen</h2>
+<div class="col"><p>I hid one whole study, fitted the model on the other, and predicted the hidden one cold. Within a study it ranked people reasonably well (AUC 0.732). Across studies it got the answer backwards.</p>
+<div class="row" id="hold" role="group" aria-label="Study to hide"><button type="button">Hide the China study</button><button type="button">Hide the Japan study</button></div></div></div>
+<div class="grids" aria-live="polite"><div style="--c:#fff"><strong id="pn"></strong>predicted to have antibodies<div class="dots" id="pd" aria-hidden="true"></div></div>
+<div style="--c:var(--lil)"><strong id="an"></strong>actually had them<div class="dots" id="ad" aria-hidden="true"></div></div></div>
+<p class="note" style="margin-top:18px">Each dot is one person in a hundred. Studies: <a href="https://doi.org/10.1016/j.omta.2026.201743">Du et al., 2026</a> and <a href="https://doi.org/10.1016/j.omtm.2022.10.014">Kashiwakura et al., 2022</a>. They differ in country, population and test cutoff all at once, so the data can’t say which one causes the gap.</p></div>
+
+<div class="two gap"><div><div class="cols" id="age"></div></div>
+<div class="col"><h2>Age matters most at the ends of life</h2><p id="agenote" aria-live="polite" class="lead" style="min-height:4.5em"></p>
+<p>Studies disagree on whether age affects immunity. The two that found no clear effect sampled only adults up to their mid-sixties.</p>
+<p class="note">AAV9 antibodies in <a href="https://doi.org/10.1016/j.virusres.2025.199549">Zhao et al., 2025</a>. One snapshot in time can’t separate getting older from being born in a different era.</p></div></div>
+
+<div class="three gap">
+<div><h3>A flat line gave away a bug</h3><p>Every age prediction came out at 72.5%. That was impossible given the data, and it led to a loop that was overwriting ages with zeros.</p></div>
+<div><h3>How I used Claude</h3><p>Claude and Claude Code helped me code my ideas, especially the modeling, and work through the data with combinatorics. I then did the analysis.</p></div>
+<div><h3>What comes next</h3><p>Version 1 compares AAV2, AAV5, AAV8 and AAV9 inside the same study, where the evidence is strongest. It’s in progress.</p></div></div>
+<p class="note" style="margin-top:36px">This work describes published groups. It can’t predict one patient’s antibody status and isn’t medical guidance.</p>
+</div></section>
+
+<section class="band" id="bionova"><div class="in two">
+<div class="col"><h2>BioNova is starting with a smartwatch</h2>
+<p class="lead">I founded BioNova in 2025 to restore independence and improve daily life. Our first project is a smartwatch for people with quadriplegia that monitors their health and makes everyday life easier.</p>
+<ul class="list">
+<li><span>My role</span><span>Founder, CEO and first investor</span></li>
+<li><span>Stage</span><span>Early, with a first prototype idea</span></li>
+<li><span>Looking for</span><span>Funding and team members</span></li>
+<li><span>Long-term goal</span><span>A medical technology people can use</span></li></ul>
+<p><a class="btn fill" href="#contact">Talk to me about BioNova</a></p></div>
+<div class="watchbox"><svg id="watch" viewBox="0 0 360 560" role="img" aria-label="Animated concept drawing of a smartwatch">
+<defs><linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#8d8a96"/><stop offset=".12" stop-color="#e9e7ee"/><stop offset=".5" stop-color="#bdbac6"/><stop offset=".9" stop-color="#77747f"/><stop offset="1" stop-color="#4b4853"/></linearGradient>
+<linearGradient id="strap" x1="0" x2="1"><stop offset="0" stop-color="#41248c"/><stop offset=".3" stop-color="#6544b8"/><stop offset="1" stop-color="#361e74"/></linearGradient>
+<clipPath id="face"><rect x="64" y="146" width="232" height="268" rx="50"/></clipPath></defs>
+<path d="M104 140 L116 14 Q118 0 132 0 H228 Q242 0 244 14 L256 140Z M104 420 L116 546 Q118 560 132 560 H228 Q242 560 244 546 L256 420Z" fill="url(#strap)"/>
+<g fill="#251354"><rect x="171" y="24" width="18" height="7" rx="3.5"/><rect x="171" y="48" width="18" height="7" rx="3.5"/><rect x="171" y="72" width="18" height="7" rx="3.5"/><rect x="171" y="482" width="18" height="7" rx="3.5"/><rect x="171" y="506" width="18" height="7" rx="3.5"/><rect x="171" y="530" width="18" height="7" rx="3.5"/></g>
+<rect x="308" y="232" width="15" height="50" rx="6" fill="#8d8a96"/><path d="M312 240v34M317 240v34" stroke="#55525d" stroke-width="2"/>
+<rect x="48" y="130" width="264" height="300" rx="66" fill="url(#metal)"/><rect x="55" y="137" width="250" height="286" rx="59" fill="#0b0a0f"/>
+<g clip-path="url(#face)" fill="#fff" text-anchor="middle" font-family="Figtree,system-ui,sans-serif">
+<g data-s="0"><circle cx="180" cy="280" r="98" fill="none" stroke="#2c2838" stroke-width="5"/><path id="sec" fill="none" stroke="#beacef" stroke-width="5" stroke-linecap="round"/><text id="clock" x="180" y="292" font-size="58" style="font-family:var(--serif)">10:09</text><text id="day" x="180" y="326" font-size="17" fill="#b7b2c6">Tuesday</text></g>
+<g data-s="1"><text x="180" y="196" font-size="18" fill="#b7b2c6">Heartbeat</text><path id="ecg" fill="none" stroke="#beacef" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle id="ecgdot" r="6"/><text x="180" y="376" font-size="50" style="font-family:var(--serif)">72</text><text x="180" y="398" font-size="15" fill="#b7b2c6">beats a minute</text></g>
+<g data-s="2"><text x="180" y="190" font-size="18" fill="#b7b2c6">Breathing</text><circle id="b1" cx="180" cy="290" fill="#502fa3" opacity=".45"/><circle id="b2" cx="180" cy="290" fill="#775ac6" opacity=".7"/><circle id="b3" cx="180" cy="290" fill="#beacef"/><text id="breath" x="180" y="398" font-size="19">Breathe in</text></g></g>
+<path d="M92 158 Q70 168 70 206 V262 L150 146 H118 Q102 148 92 158Z" fill="#fff" opacity=".06"/></svg>
+<div class="row" id="screens" role="group" aria-label="Watch screen"><button type="button">Time</button><button type="button">Heartbeat</button><button type="button">Breathing</button></div>
+<p class="note" style="text-align:center">Concept animation with sample readings. The real design isn’t shown.</p></div>
+</div></section>
+
+<section class="violet band" id="video"><div class="in">
+<div class="two" style="align-items:end"><h2>Superpositioned makes math move</h2>
+<div class="col"><p class="lead">I founded a YouTube channel that explains calculus, physics and linear algebra. I script, animate, edit and publish every video myself, using Python and Manim.</p>
+<div class="row"><a class="btn fill" href="https://youtu.be/BwcMoFtgKfA">Watch my differential equations video</a><a class="btn" href="https://www.youtube.com/@suuperpositioned">Visit the channel</a></div></div></div>
+<canvas id="waves" style="margin-top:36px" role="img" aria-label="Two moving waves and the thicker wave they add up to"></canvas>
+<div class="controls"><label for="phase">Shift one wave<input type="range" id="phase" min="0" max="360" value="60"></label><label for="freq">Change its frequency<input type="range" id="freq" min="50" max="300" value="100"></label></div>
+<p class="note" style="margin-top:10px">The thick white wave is the sum of the other two. That’s superposition. Drag across the waves to shift them.</p>
+</div></section>
+
+<section class="band" id="rover-section"><div class="in">
+<div class="two" style="align-items:end"><h2>Hardware lead for a <span class="nb">NASA-style</span> rover</h2>
+<p class="lead">Sawppy is an open-source model of NASA’s Mars rovers, Curiosity and Perseverance. Engineering Horizons, a University of Washington club, is building one. I lead the hardware side, and another lead runs the software.</p></div>
+<div class="rover"><canvas id="rover" role="img" aria-label="A six-wheeled rover driving over rocks, its suspension keeping every wheel on the ground"></canvas>
+<div class="controls"><button type="button" id="rock">Drop a rock</button><button type="button" class="part" data-p="camera">Show the camera case</button><button type="button" class="part" data-p="wheels">Show the wheels</button><label for="speed">Speed<input type="range" id="speed" min="0" max="100" value="40"></label></div>
+<p class="note" style="margin-top:12px">Tap the ground to drop a rock there. The rocker-bogie suspension lets each wheel climb on its own, as on the real Mars rovers. Simplified drawing.</p></div>
+<div class="two gap" style="align-items:start"><div class="col"><h3>What I worked on</h3><ul class="list">
+<li><span>Camera case</span><span>Helped build and prototype it</span></li>
+<li><span>Wheels</span><span>Helped with the design</span></li>
+<li><span>Impact-prone parts</span><span>Helped 3D print them again in a stronger filament</span></li></ul></div>
+<div class="col"><h3>How I lead</h3><p>My role is on the Sawppy project, not the whole club. I supervise its hardware and electronics team and write the documentation that keeps the build moving.</p></div></div>
+<figure class="gap"><img src="img/build.jpg" width="2000" height="803" loading="lazy" alt="Purple 3D-printed rover wheels, suspension arms and the black rover frame laid out on a workbench"><figcaption>Sawppy in pieces on the workbench, with its wheels, suspension arms and frame.</figcaption></figure>
+<div class="photos" style="margin-top:32px"><figure><img src="img/wheel.jpg" width="1500" height="1320" loading="lazy" alt="A hand holding a purple 3D-printed rover wheel with curved treads, its motor and wiring visible inside"><figcaption>A printed wheel with its motor inside.</figcaption></figure>
+<figure><img src="img/frame.jpg" width="1500" height="1320" loading="lazy" alt="A tape measure across the black rover frame, above a printed bracket and a purple wheel"><figcaption>The rover’s frame, with one of its wheels below.</figcaption></figure></div>
+</div></section>
+
+<section class="violet band" id="background"><div class="in">
+<div class="two about"><img src="img/selena.jpg" width="1000" height="1200" loading="lazy" alt="Portrait of Selena">
+<div class="col"><h2>Studying, teaching, always learning</h2><h3 style="margin-top:12px">Education</h3><ul class="list">
+<li><span>B.S. Bioengineering, University of Washington</span><span>Sophomore, graduating June 2029</span></li>
+<li><span>Running Start, physics and mathematics, North Seattle College</span><span>2024 to 2026</span></li></ul></div></div>
+<div class="two gap" style="align-items:start"><div class="col"><h3>Teaching</h3><p>I tutor Calculus AB and Algebra II one on one. I founded and led a student mathematics club, and supervised the Quantum Quandary event at Science Olympiad 2026.</p>
+<h3>Languages</h3><p>Fluent in Arabic, English and Spanish. Intermediate Russian and conversational Turkish.</p>
+<h3>Tools</h3><p>Python, Manim, circuit design, hardware prototyping</p></div>
+<div class="col"><h3>Certificates</h3><ul class="list">
+<li><span>Basic Introduction to Biosafety</span><span>CITI Program, Aug 2026</span></li>
+<li><span>AI for Research and Insights</span><span>Google, Aug 2026</span></li>
+<li><span>AI for Writing and Communicating</span><span>Google, Aug 2026</span></li>
+<li><span>AI for Content Creation</span><span>Google, Aug 2026</span></li>
+<li><span>AI Fundamentals</span><span>Google, June 2026</span></li>
+<li><span>Writing Prompts like a Pro</span><span>Google, June 2026</span></li></ul></div></div>
+</div></section>
+</main>
+
+<footer class="night band" id="contact"><div class="in col"><h2>Get in touch</h2>
+<a class="big" href="mailto:selenaak@uw.edu">selenaak@uw.edu</a>
+<div class="row"><button type="button" id="copy">Copy email</button><a class="btn" href="https://www.linkedin.com/in/selena-akzam-028b26364">LinkedIn</a><a class="btn" href="https://www.youtube.com/@suuperpositioned">YouTube</a><a class="btn" href="https://github.com/selenaaakz">GitHub</a></div>
+<p class="soft">Seattle, Washington</p></div></footer>
+
+<script src="site.js"></script>
+</body></html>
